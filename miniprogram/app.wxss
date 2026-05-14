@@ -1,0 +1,23 @@
+page {
+  --bg: #f4f4f6;
+  --card: #ffffff;
+  --text: #1c1c1e;
+  --text-secondary: #8e8e93;
+  --text-tertiary: #c7c7cc;
+  --accent: #1c1c1e;
+  --danger: #e05a4f;
+  --high: #e05a4f;
+  --medium: #d4943a;
+  --low: #4a9a6c;
+  --border: #eaeaec;
+  --input-bg: #f4f4f6;
+  --shadow: 0 1rpx 2rpx rgba(0,0,0,0.04);
+  --radius: 24rpx;
+  --radius-sm: 16rpx;
+
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 30rpx;
+  -webkit-font-smoothing: antialiased;
+}

@@ -1,0 +1,41 @@
+<view class="container">
+  <view class="header">
+    <text class="title">待办事项</text>
+  </view>
+
+  <!-- Error -->
+  <view wx:if="{{error}}" class="error-banner">
+    <text>{{error}}</text>
+  </view>
+
+  <!-- Add form -->
+  <task-form id="taskForm" bind:add="onAdd" />
+
+  <!-- Filter bar -->
+  <filter-bar
+    filters="{{filters}}"
+    bind:filterchange="onFilterChange"
+  />
+
+  <!-- Loading -->
+  <view wx:if="{{loading}}" class="status-text">
+    <text>加载中...</text>
+  </view>
+
+  <!-- Empty state -->
+  <view wx:elif="{{tasks.length === 0}}" class="status-text">
+    <text>暂无任务，在上方添加一个吧！</text>
+  </view>
+
+  <!-- Task list -->
+  <view wx:else class="task-list">
+    <task-item
+      wx:for="{{tasks}}"
+      wx:key="id"
+      task="{{item}}"
+      bind:toggle="onToggle"
+      bind:update="onUpdate"
+      bind:delete="onDelete"
+    />
+  </view>
+</view>

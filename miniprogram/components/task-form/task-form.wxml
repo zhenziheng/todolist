@@ -1,0 +1,46 @@
+<view class="task-form">
+  <view class="form-row">
+    <input
+      class="form-input title-input"
+      placeholder="需要做什么？"
+      value="{{title}}"
+      cursor-spacing="20"
+      bindinput="onTitleInput"
+    />
+    <picker
+      mode="selector"
+      range="{{priorities}}"
+      value="{{priorityIndex}}"
+      bindchange="onPriorityChange"
+    >
+      <view class="picker-display">{{priorities[priorityIndex]}}</view>
+    </picker>
+  </view>
+  <view class="form-row">
+    <input
+      class="form-input desc-input"
+      placeholder="描述（可选）"
+      value="{{description}}"
+      cursor-spacing="20"
+      bindinput="onDescInput"
+    />
+  </view>
+  <view class="form-row">
+    <picker
+      mode="date"
+      value="{{dueDate}}"
+      bindchange="onDateChange"
+    >
+      <view class="picker-display date-display">
+        {{dueDate || '📅 截止日期（可选）'}}
+      </view>
+    </picker>
+    <button
+      class="btn-add"
+      type="primary"
+      size="mini"
+      disabled="{{submitting || !title}}"
+      bindtap="onSubmit"
+    >{{submitting ? '添加中...' : '添加'}}</button>
+  </view>
+</view>

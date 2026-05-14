@@ -1,0 +1,7 @@
+{
+  "usingComponents": {
+    "task-form": "../../components/task-form/task-form",
+    "task-item": "../../components/task-item/task-item",
+    "filter-bar": "../../components/filter-bar/filter-bar"
+  }
+}

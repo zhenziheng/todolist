@@ -1,0 +1,40 @@
+<view class="filter-bar">
+  <view class="filter-row">
+    <text class="filter-label">筛选</text>
+    <picker
+      mode="selector"
+      range="{{statusLabels}}"
+      value="{{statusIndex}}"
+      bindchange="onStatusChange"
+    >
+      <view class="filter-pick">{{statusLabels[statusIndex]}}</view>
+    </picker>
+    <picker
+      mode="selector"
+      range="{{priorityLabels}}"
+      value="{{priorityIndex}}"
+      bindchange="onPriorityChange"
+    >
+      <view class="filter-pick">{{priorityLabels[priorityIndex]}}</view>
+    </picker>
+  </view>
+  <view class="filter-row">
+    <text class="filter-label">排序</text>
+    <picker
+      mode="selector"
+      range="{{sortFieldLabels}}"
+      value="{{sortByIndex}}"
+      bindchange="onSortByChange"
+    >
+      <view class="filter-pick">{{sortFieldLabels[sortByIndex]}}</view>
+    </picker>
+    <picker
+      mode="selector"
+      range="{{sortOrderLabels}}"
+      value="{{orderIndex}}"
+      bindchange="onOrderChange"
+    >
+      <view class="filter-pick">{{sortOrderLabels[orderIndex]}}</view>
+    </picker>
+  </view>
+</view>

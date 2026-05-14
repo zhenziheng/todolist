@@ -1,0 +1,13 @@
+{
+  "pages": [
+    "pages/index/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "待办",
+    "navigationBarBackgroundColor": "#f4f4f6",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f4f4f6"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

@@ -1,0 +1,70 @@
+<view class="task-item {{task.completed ? 'completed' : ''}}">
+  <!-- 编辑模式 -->
+  <view wx:if="{{editing}}" class="edit-form">
+    <input
+      class="edit-input"
+      value="{{editForm.title}}"
+      placeholder="任务标题"
+      cursor-spacing="20"
+      bindinput="onEditTitle"
+    />
+    <picker
+      mode="selector"
+      range="{{priorities}}"
+      value="{{editPriorityIndex}}"
+      bindchange="onEditPriority"
+    >
+      <view class="edit-picker">{{priorities[editPriorityIndex]}}</view>
+    </picker>
+    <picker
+      mode="date"
+      value="{{editForm.due_date}}"
+      bindchange="onEditDate"
+    >
+      <view class="edit-picker date-pick">{{editForm.due_date || '📅 日期'}}</view>
+    </picker>
+    <textarea
+      class="edit-textarea"
+      value="{{editForm.description}}"
+      placeholder="描述"
+      cursor-spacing="20"
+      bindinput="onEditDesc"
+    />
+    <view class="edit-actions">
+      <button class="btn-save" size="mini" type="primary" bindtap="onSave" disabled="{{saving}}">
+        {{saving ? '保存中...' : '保存'}}
+      </button>
+      <button class="btn-cancel" size="mini" bindtap="onCancel" disabled="{{saving}}">取消</button>
+    </view>
+  </view>
+
+  <!-- 展示模式 -->
+  <view wx:else class="task-main">
+    <checkbox
+      class="task-checkbox"
+      checked="{{task.completed}}"
+      bindtap="onToggle"
+    />
+    <view class="task-content">
+      <text class="task-title">{{task.title}}</text>
+      <text wx:if="{{task.description}}" class="task-desc">{{task.description}}</text>
+      <view class="task-meta">
+        <text class="badge {{task.priority}}">{{priorityLabel}}</text>
+        <text wx:if="{{task.due_date}}" class="due-date {{overdue ? 'overdue' : ''}}">
+          {{dateText}}{{overdue ? ' · 已过期' : ''}}
+        </text>
+      </view>
+    </view>
+    <view class="task-actions">
+      <button class="btn-action" size="mini" bindtap="onToggle">
+        {{task.completed ? '撤销' : '完成'}}
+      </button>
+      <button class="btn-action" size="mini" bindtap="onStartEdit">编辑</button>
+      <button
+        class="btn-action {{confirmDelete ? 'btn-del-confirm' : ''}}"
+        size="mini"
+        bindtap="onDelete"
+      >{{confirmDelete ? '确认？' : '删除'}}</button>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,72 @@
+.task-form {
+  background: var(--card);
+  padding: 28rpx;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  margin-bottom: 20rpx;
+}
+
+.form-row {
+  display: flex;
+  gap: 14rpx;
+  align-items: center;
+  margin-bottom: 14rpx;
+}
+
+.form-row:last-child {
+  margin-bottom: 0;
+}
+
+.form-input {
+  flex: 1;
+  padding: 22rpx 24rpx;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-size: 28rpx;
+  background: var(--input-bg);
+  color: var(--text);
+}
+
+.form-input::placeholder {
+  color: var(--text-tertiary);
+}
+
+.title-input {
+  flex: 3;
+}
+
+.desc-input {
+  width: 100%;
+}
+
+.picker-display {
+  padding: 22rpx 28rpx;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-size: 26rpx;
+  background: var(--input-bg);
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.date-display {
+  color: var(--text-tertiary);
+}
+
+.btn-add {
+  margin-left: auto;
+  flex-shrink: 0;
+  background: var(--accent) !important;
+  color: #fff !important;
+  border-radius: 40rpx !important;
+  font-weight: 600 !important;
+  padding: 0 32rpx !important;
+  height: 72rpx !important;
+  line-height: 72rpx !important;
+  font-size: 26rpx !important;
+  border: none !important;
+}
+
+.btn-add[disabled] {
+  opacity: 0.4 !important;
+}
